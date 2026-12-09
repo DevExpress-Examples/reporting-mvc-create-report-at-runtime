@@ -10,6 +10,7 @@ using System.Web.Routing;
 using DevExpress.Web.Mvc;
 using ReportAtRuntimeMvcApp.Services;
 using DevExpress.XtraReports.Services;
+using Microsoft.Extensions.Logging;
 
 namespace ReportAtRuntimeMvcApp {
     // Note: For instructions on enabling IIS6 or IIS7 classic mode, 
@@ -29,7 +30,7 @@ namespace ReportAtRuntimeMvcApp {
             System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             MVCxReportDesigner.StaticInitialize();
 
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((ex, message) => System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex));
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()));
             AreaRegistration.RegisterAllAreas();
 
             GlobalConfiguration.Configure(WebApiConfig.Register);

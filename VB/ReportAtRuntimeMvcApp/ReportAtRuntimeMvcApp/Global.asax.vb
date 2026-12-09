@@ -5,6 +5,7 @@ Imports System.Web.Http
 Imports DevExpress.Web.Mvc
 Imports DevExpress.XtraReports.Services
 Imports ReportAtRuntimeMvcApp.Services
+Imports Microsoft.Extensions.Logging
 
 Public Class MvcApplication
     Inherits System.Web.HttpApplication
@@ -20,9 +21,7 @@ Public Class MvcApplication
         DevExpress.XtraReports.Web.ReportDesigner.DefaultReportDesignerContainer.Register(Of IReportProvider, CustomReportProvider)()
         System.Net.ServicePointManager.SecurityProtocol = System.Net.ServicePointManager.SecurityProtocol Or System.Net.SecurityProtocolType.Tls12
         MVCxReportDesigner.StaticInitialize()
-        DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(Sub(ex, message)
-                                                                               System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex)
-                                                                           End Sub)
+        DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(Sub(builder) builder.AddDebug()))
         AreaRegistration.RegisterAllAreas()
 
         GlobalConfiguration.Configure(AddressOf WebApiConfig.Register)
