@@ -305,8 +305,7 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
-
   <ItemGroup>
-    <Analyzer Include="$(ProgramFiles)\DevExpress 26.2\Components\Offline Packages\devexpress.data\26.2.3-pre-26342\analyzers\dotnet\DevExpress.Generator.dll" Visible="false" Condition="Exists('$(ProgramFiles)\DevExpress 26.2\Components\Offline Packages\devexpress.data\26.2.3-pre-26342\analyzers\dotnet\DevExpress.Generator.dll')" />
+    <Analyzer Include="$(ProgramFiles)\DevExpress 26.2\Components\Offline Packages\devexpress.data\26.2.2-beta\analyzers\dotnet\DevExpress.Generator.dll" Visible="false" Condition="Exists('$(ProgramFiles)\DevExpress 26.2\Components\Offline Packages\devexpress.data\26.2.2-beta\analyzers\dotnet\DevExpress.Generator.dll')" />
   </ItemGroup>
 </Project>
